@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wilmer Patiño – Educational Apps Portfolio</title>
+<meta name="description" content="Portfolio of educational apps built by Wilmer Patiño for English learners and teachers.">
+<style>
+:root{--navy:#0f2f5c;--navy2:#1d4a8a;--ink:#1c2430;--mut:#5b6674;--bg:#f4f6f9;--card:#fff;--line:#dde4ee;--accent:#2e7d5b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--navy2)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:68px 0 56px}
+header .role{text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:#bcd0ee;margin-bottom:10px}
+header h1{font-size:44px;line-height:1.05;letter-spacing:.02em;text-transform:uppercase;font-weight:800}
+header p.lead{max-width:700px;margin-top:16px;color:#e1e9f6;font-size:17px}
+.contact{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:#e1e9f6}
+.contact a{color:#fff}
+.hero{display:flex;gap:28px;align-items:center}
+.avatar{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,.5);flex-shrink:0}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(15,47,92,.06)}
+nav .wrap{display:flex;gap:22px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;font-size:14px;font-weight:600}
+nav a{color:var(--navy);text-decoration:none}
+nav a:hover{text-decoration:underline}
+section{padding:50px 0 6px}
+h2{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);margin-bottom:8px}
+.sub{color:var(--mut);font-size:15px;margin-bottom:22px;max-width:680px}
+.feature{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;margin-bottom:18px;box-shadow:0 4px 14px rgba(15,47,92,.06);align-items:center}
+.feature.flip{grid-template-columns:.9fr 1.1fr}
+.feature .shot{background:#f0f3f8;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:center}.feature .shot img{max-width:100%;max-height:330px;width:auto;border-radius:8px;display:block;box-shadow:0 3px 12px rgba(15,47,92,.14)}
+.feature h3{font-size:22px;margin-bottom:4px}
+.feature .meta{color:var(--mut);font-size:13px;margin-bottom:10px}
+.feature p{font-size:15px;color:#33404f}
+.feature ul{padding-left:18px;margin-top:8px;font-size:14px;color:#33404f}
+.feature li{margin-bottom:4px}
+.links{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:9px 16px;border-radius:7px}
+.btn:hover{background:var(--navy2)}
+.btn.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.btn.alt:hover{background:#e7eef8}
+.gallery{display:grid;grid-template-columns:repeat(4,120px);gap:10px;margin-top:14px}
+.gallery .phone{background:#111;border-radius:14px;padding:4px;box-shadow:0 3px 12px rgba(15,47,92,.18)}
+.gallery img{width:100%;height:auto;border-radius:10px;display:block}
+.feature.column{grid-template-columns:1fr;align-items:start}
+.gallery.desktop{grid-template-columns:repeat(3,1fr);gap:10px}
+.gallery.desktop img{border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 10px rgba(15,47,92,.12)}
+.gallery.two{grid-template-columns:repeat(2,1fr);gap:10px}
+.gallery.two img{border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 10px rgba(15,47,92,.12)}
+.tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--navy);background:#e7eef8;border-radius:999px;padding:3px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;box-shadow:0 2px 8px rgba(15,47,92,.04)}
+.card h3{font-size:16px;margin-bottom:2px}
+.card .meta{color:var(--mut);font-size:13px;margin-bottom:8px}
+.card p{font-size:14px;color:#33404f}
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:start}
+.about p{font-size:15px;color:#33404f;margin-bottom:10px}
+.sidecard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);border-radius:10px;padding:20px}
+.sidecard h3{font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--navy);margin-bottom:10px}
+.sidecard ul{padding-left:18px;font-size:14px;color:#33404f}
+.sidecard li{margin-bottom:5px}
+footer{margin-top:50px;background:var(--navy);color:#bcd0ee;padding:26px 0;font-size:13px}
+footer a{color:#fff}
+@media(max-width:760px){header h1{font-size:32px}.feature,.feature.flip,.about{grid-template-columns:1fr}.feature.column{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,120px)}.gallery.desktop,.gallery.two{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start;gap:18px}}
+</style>
+</head>
+<body>
+<header id="top">
+<div class="wrap hero">
+<img class="avatar" src="assets/profile.png" alt="Wilmer Patiño">
+<div>
+<div class="role">Educational Apps · English Learning Tools</div>
+<h1>Wilmer Patiño</h1>
+<p class="lead">I build practical digital tools for English learners and teachers. Here you can try the apps I have developed, from spelling practice tools used to train competition winners to an EPUB reader for vocabulary learning.</p>
+<div class="contact">
+<span>Santo Domingo, Ecuador</span>
+<a href="mailto:naider.wp@gmail.com">naider.wp@gmail.com</a>
+<a href="https://github.com/naider04" target="_blank" rel="noopener">github.com/naider04</a>
+</div>
+</div>
+</div>
+</header>
+
+<nav>
+<div class="wrap">
+<a href="#apps">Featured Apps</a>
+<a href="#more">More Projects</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<main class="wrap">
+
+<section id="apps">
+<h2>Featured Apps</h2>
+<p class="sub">Apps I have designed and built for English learners and academic work. The spelling trainers are live and free to try; the EPUB reader is open source on GitHub.</p>
+
+<div class="feature">
+<div>
+<h3>Spelling Bee Trainer – Typing</h3>
+<div class="meta">2026 · Live web app</div>
+<p>Practice spelling by typing. Students work through words at their own pace while their progress is tracked, making it easy to spot words that need more review.</p>
+<ul>
+<li>Keyboard-based spelling practice</li>
+<li>Progress tracking for the learner and coach</li>
+<li>Used to prepare students for university-level Spelling Bee competitions</li>
+</ul>
+<div class="tags"><span class="tag">Typing practice</span><span class="tag">Progress tracking</span><span class="tag">Spelling Bee</span></div>
+<div class="links">
+<a class="btn" href="https://naider04.github.io/unemi_spellingbee/" target="_blank" rel="noopener">Open app</a>
+</div>
+</div>
+<div class="shot"><img src="assets/spelling-typing.png" alt="Spelling Bee Trainer typing version screenshot"></div>
+</div>
+
+<div class="feature flip">
+<div class="shot"><img src="assets/spelling-voice.png" alt="Spelling Bee Trainer voice version screenshot"></div>
+<div>
+<h3>Spelling Bee Trainer – Voice</h3>
+<div class="meta">2026 · Live web app</div>
+<p>The voice version of the trainer: students practice spelling directly by speaking instead of typing, closer to how a real Spelling Bee works.</p>
+<ul>
+<li>Spoken spelling practice</li>
+<li>Progress tracking for the learner and coach</li>
+<li>Used to train two Spelling Bee winners</li>
+</ul>
+<div class="tags"><span class="tag">Voice practice</span><span class="tag">Progress tracking</span><span class="tag">Spelling Bee</span></div>
+<div class="links">
+<a class="btn" href="https://naider04.github.io/Spelling-Bee-Coaching/" target="_blank" rel="noopener">Open app</a>
+</div>
+</div>
+</div>
+
+<div class="feature column">
+<div>
+<h3>EPUB Reader for English Learners</h3>
+<div class="meta">2026 · Android app</div>
+<p>An e-book reader designed for language learning: while reading, learners select any word to look it up, hear its pronunciation, see related images or translate it.</p>
+<ul>
+<li>Tap a word while reading to open an instant lookup panel</li>
+<li>Definition, translation, images and pronunciation in one place</li>
+<li>British and American audio pronunciation with a slow-play option</li>
+</ul>
+<div class="tags"><span class="tag">Android</span><span class="tag">EPUB</span><span class="tag">Vocabulary</span><span class="tag">Pronunciation</span></div>
+<div class="links">
+<a class="btn alt" href="https://github.com/naider04/Android-EPUB-Reader" target="_blank" rel="noopener">View on GitHub</a>
+</div>
+</div>
+<div class="gallery">
+<div class="phone"><img src="assets/epub-definition.jpg" alt="EPUB Reader definition lookup screenshot"></div>
+<div class="phone"><img src="assets/epub-translation.jpg" alt="EPUB Reader Spanish translation screenshot"></div>
+<div class="phone"><img src="assets/epub-images.jpg" alt="EPUB Reader image search screenshot"></div>
+<div class="phone"><img src="assets/epub-pronunciation.jpg" alt="EPUB Reader pronunciation screenshot"></div>
+</div>
+</div>
+
+<div class="feature column">
+<div>
+<h3>Academic Document Generator (Markdown to APA 7)</h3>
+<div class="meta">2025 – 2026 · Console tool</div>
+<p>Turns Markdown into paginated APA 7 documents with the UNEMI cover page. It combines Markdown with LaTeX math, bibliography references, figures, tables and custom HTML, so academic documents can be written and formatted in one place.</p>
+<ul>
+<li>Runs from the console (command line)</li>
+<li>APA 7 citations, bibliography and cross-references</li>
+<li>LaTeX equations, tables, HTML blocks and UNEMI cover page generation</li>
+<li>Exports to a paginated PDF document (rendering takes a little time)</li>
+</ul>
+<div class="tags"><span class="tag">Markdown</span><span class="tag">APA 7</span><span class="tag">LaTeX</span><span class="tag">PDF export</span></div>
+<div class="links">
+<a class="btn alt" href="https://github.com/naider04/wp-markdown-electron" target="_blank" rel="noopener">View on GitHub</a>
+</div>
+</div>
+<div class="gallery desktop">
+<img src="assets/md-cover.png" alt="Markdown editor with UNEMI cover page preview">
+<img src="assets/md-citations.png" alt="Markdown editor with LaTeX math, citations and tables preview">
+<img src="assets/md-html.png" alt="Markdown editor with custom HTML and bibliography preview">
+</div>
+</div>
+
+<div class="feature column">
+<div>
+<h3>Moodle Agenda</h3>
+<div class="meta">2026 · Live web app</div>
+<p>A dashboard that reads a Moodle virtual classroom and turns it into a clear weekly agenda: pending activities, quizzes, grades and performance statistics in one place.</p>
+<ul>
+<li>Weekly agenda with tasks, quizzes and completion status</li>
+<li>Grades and statistics by subject, including weekly score trends</li>
+<li>Calendar view, search filters and Spanish/English interface</li>
+<li>Moodle synchronization and question tools</li>
+</ul>
+<div class="tags"><span class="tag">Moodle</span><span class="tag">Dashboard</span><span class="tag">Web app</span><span class="tag">Statistics</span></div>
+<div class="links">
+<a class="btn" href="https://unemi-planificador.onrender.com/" target="_blank" rel="noopener">Open app</a>
+</div>
+</div>
+<div class="gallery two">
+<img src="assets/moodle-agenda-home.png" alt="Moodle Agenda weekly agenda screenshot">
+<img src="assets/moodle-agenda-stats.png" alt="Moodle Agenda performance statistics screenshot">
+</div>
+</div>
+</section>
+
+<section id="more">
+<h2>More Projects</h2>
+<p class="sub">Other tools I have built for my studies and for language learners.</p>
+<div class="grid">
+<div class="card">
+<h3>AI-Assisted Apps</h3>
+<div class="meta">2026</div>
+<p>Applications that use AI, including a database management chatbot that runs SQL queries and a tool that creates and grades writing exams.</p>
+</div>
+</div>
+</section>
+
+<section id="about">
+<h2>About</h2>
+<div class="about">
+<div>
+<p>I am a Pedagogy of National and Foreign Languages student at UNEMI (7 of 8 semesters completed) with a C1 English level, and I also study Information Technology Engineering. I teach English, train students for academic competitions and build the digital tools I wish my learners had.</p>
+<p>My apps come from real classroom and coaching needs: I built the spelling trainers to prepare my own Spelling Bee students, and they helped two of them win their competitions.</p>
+<div class="links">
+<a class="btn alt" href="mailto:naider.wp@gmail.com">Contact me</a>
+</div>
+</div>
+<div class="sidecard">
+<h3>Focus Areas</h3>
+<ul>
+<li>Educational technology</li>
+<li>English language teaching</li>
+<li>Pronunciation and vocabulary practice</li>
+<li>AI-assisted learning tools</li>
+<li>Web and app development</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p class="sub">Interested in one of these tools or in working together? Reach out by email or check my GitHub.</p>
+<div class="links">
+<a class="btn" href="mailto:naider.wp@gmail.com">naider.wp@gmail.com</a>
+<a class="btn alt" href="https://github.com/naider04" target="_blank" rel="noopener">GitHub</a>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">Wilmer Patiño · Educational Apps Portfolio · Santo Domingo, Ecuador</div>
+</footer>
+</body>
+</html>
